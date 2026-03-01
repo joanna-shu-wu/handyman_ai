@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Handyman AI</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 60px auto; padding: 0 20px; color: #333; }
+    h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+    p.sub { color: #666; margin-bottom: 2rem; }
+    input[type="file"] { display: block; margin: 1rem 0; }
+    button { background: #2563eb; color: white; border: none; padding: 10px 24px; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+    button:hover { background: #1d4ed8; }
+    .error { background: #fee2e2; border: 1px solid #fca5a5; padding: 12px; border-radius: 6px; color: #b91c1c; margin-top: 1rem; }
+    .note { font-size: 0.85rem; color: #888; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>🔧 Handyman AI</h1>
+  <p class="sub">Upload a handyman tutorial video and get an AI-generated course outline.</p>
+
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <label><strong>Select a video file:</strong></label>
+    <input type="file" name="video" accept="video/*" required>
+    <button type="submit">Upload & Analyze</button>
+  </form>
+
+  {% if error %}
+  <div class="error"><strong>Error:</strong> {{ error }}</div>
+  {% endif %}
+
+  <p class="note">Supported formats: MP4, MOV, AVI, MKV, etc. Processing may take a minute.</p>
+</body>
+</html>
